@@ -1,0 +1,6 @@
+{
+  "name": "SAMSUNG EDL FLASH TOOL v4.2 (Qualcomm 9008)",
+  "description": "Interactive dark Fluent desktop utility simulator for Qualcomm 9008 Emergency Download Mode firmware flashing, partition management, and PySide6 architecture export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

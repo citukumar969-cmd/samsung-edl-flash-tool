@@ -1,0 +1,65 @@
+name: Build Windows EXE (SamsungEDLFlashTool)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    name: Build SamsungEDLFlashTool.exe
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies and PyInstaller
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Verify required source files exist
+        shell: pwsh
+        run: |
+          foreach ($f in @("main_window.py", "edl_controller.py", "models.json", "SamsungEDLFlashTool.spec")) {
+            if (-not (Test-Path $f)) {
+              Write-Error "Missing required file: $f"
+              exit 1
+            }
+          }
+
+      - name: Build single-file executable with PyInstaller
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean SamsungEDLFlashTool.spec
+
+      - name: Verify built executable
+        shell: pwsh
+        run: |
+          $exe = "dist/SamsungEDLFlashTool.exe"
+          if (-not (Test-Path $exe)) {
+            Write-Error "Build failed: $exe not found."
+            exit 1
+          }
+          $sizeMB = [math]::Round((Get-Item $exe).Length / 1MB, 2)
+          Write-Host "Built $exe ($sizeMB MB)"
+
+      - name: Upload SamsungEDLFlashTool.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SamsungEDLFlashTool-Windows-x64
+          path: dist/SamsungEDLFlashTool.exe
+          if-no-files-found: error
+          retention-days: 30

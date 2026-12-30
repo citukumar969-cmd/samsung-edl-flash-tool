@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Fluent / Windows 11 Dark Surface Tokens */
+    --surface-frame: #111317;
+    --surface-chrome: #16191f;
+    --surface-panel: #1b1f26;
+    --surface-raised: #222730;
+    --surface-input: #14171c;
+    --surface-hover: #282e39;
+    --border-hairline: #2a303b;
+    --border-strong: #373f4d;
+    --accent-blue: #3b82f6;
+    --accent-blue-hover: #2f70e0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--surface-frame);
+    color: #e5e8ee;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Crisp Fluent-style scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14171c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e3440;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f4756;
+}
+
+/* Custom sleek checkbox */
+input[type="checkbox"].fluent-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  border: 1px solid #485263;
+  background-color: #14171c;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="checkbox"].fluent-check:hover:not(:disabled) {
+  border-color: #6b788e;
+  background-color: #1c2128;
+}
+
+input[type="checkbox"].fluent-check:checked {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+input[type="checkbox"].fluent-check:checked::before {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 1.8px solid #ffffff;
+  border-bottom: 1.8px solid #ffffff;
+  transform: rotate(-45deg) translateY(-0.5px);
+}
+
+input[type="checkbox"].fluent-check:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+input[type="checkbox"].fluent-check:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes indeterminate-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.progress-stripes {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 160px 100%;
+  animation: shimmer-move 1.4s linear infinite;
+}
+
+@keyframes shimmer-move {
+  from {
+    background-position: -160px 0;
+  }
+  to {
+    background-position: calc(100% + 160px) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-stripes {
+    animation: none;
+  }
+}
